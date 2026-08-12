@@ -1,0 +1,21 @@
+# Never commit the supplied dataset (assignment rule).
+data/*.csv
+!data/.gitkeep
+
+# Generated outputs (regenerate locally with run_pipeline.py, don't version them
+# unless you specifically want to submit the generated JSON as a deliverable -
+# in that case, copy the files you want into a separate `submission_output/`
+# folder instead of committing everything in output/).
+output/*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
