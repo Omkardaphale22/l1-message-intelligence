@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: l2-message-intelligence
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8501
+    healthCheckPath: /_stcore/health

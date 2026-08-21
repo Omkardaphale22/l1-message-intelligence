@@ -15,9 +15,14 @@ COPY sample_data/ sample_data/
 
 EXPOSE 8501
 
-HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health || exit 1
+# Render (and most PaaS hosts) inject a $PORT env var and require the app to
+# bind to it - it isn't always 8501. Default to 8501 for local `docker run`,
+# but respect $PORT when the host sets one.
+ENV PORT=8501
+HEALTHCHECK CMD curl --fail http://localhost:${PORT}/_stcore/health || exit 1
 
-ENTRYPOINT ["streamlit", "run", "app.py", \
-            "--server.port=8501", \
-            "--server.address=0.0.0.0", \
-            "--server.headless=true"]
+# Shell form (not exec-form JSON array) so $PORT actually gets expanded.
+CMD streamlit run app.py \
+    --server.port=${PORT} \
+    --server.address=0.0.0.0 \
+    --server.headless=true
