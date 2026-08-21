@@ -112,6 +112,7 @@ _PERSONAL_PATTERNS = [
      "Message shares a personal fact/preference as an FYI."),
 ]
 
+<<<<<<< HEAD
 _L2_ACTION_PATTERNS = [
     # New tasks/requests introduced in L2.
     (re.compile(r"^New task:", re.IGNORECASE), 0.93,
@@ -180,6 +181,8 @@ _L2_GENERAL_PATTERNS = [
      "Message reports a genuinely uncertain deadline pending an official update."),
 ]
 
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 _PROMOTIONAL_PATTERNS = [
     (re.compile(r"use code\s+SAVE\d+", re.IGNORECASE), 0.95,
      "Message includes a promotional discount code."),
@@ -224,13 +227,19 @@ def classify_message(message_id: str, sender: str, raw_text: str) -> Classificat
             confidence, reason = 0.85, "Message sender is the 'Promotions' account."
         return Classification(message_id, "promotional", confidence, reason)
 
+<<<<<<< HEAD
     # 3) Meeting or Event (L1 templates, then L2 additions: new sessions /
     #    reschedule notices).
     result = _match_first(_MEETING_PATTERNS, text) or _match_first(_L2_EVENT_PATTERNS, text)
+=======
+    # 3) Meeting or Event.
+    result = _match_first(_MEETING_PATTERNS, text)
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
     if result:
         confidence, reason = result
         return Classification(message_id, "meeting_or_event", confidence, reason)
 
+<<<<<<< HEAD
     # 3b) L2 additions: informational resolution notices (completed /
     #     cancelled / tentative-uncertain updates) - checked before Action
     #     Required so a "You can cancel X" message isn't mistaken for a new
@@ -243,6 +252,10 @@ def classify_message(message_id: str, sender: str, raw_text: str) -> Classificat
     # 4) Action Required (L1 templates, then L2 additions: new tasks /
     #    status-check follow-ups / deadline updates).
     result = _match_first(_ACTION_PATTERNS, text) or _match_first(_L2_ACTION_PATTERNS, text)
+=======
+    # 4) Action Required.
+    result = _match_first(_ACTION_PATTERNS, text)
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
     if result:
         confidence, reason = result
         return Classification(message_id, "action_required", confidence, reason)

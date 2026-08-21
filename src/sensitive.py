@@ -89,17 +89,26 @@ class SensitiveFinding:
 # e.g. "account recovery code" isn't accidentally swallowed by a looser
 # "number" pattern.
 _PATTERNS = [
+<<<<<<< HEAD
     # --- L1 patterns ---
     ("password", re.compile(r"password\s+(\S+)\s+to sign in", re.IGNORECASE)),
     ("one_time_password", re.compile(r"OTP is\s+([\w\-]+)", re.IGNORECASE)),
     ("account_recovery_code", re.compile(r"account recovery code is\s+(\S+)", re.IGNORECASE)),
     ("card_number", re.compile(r"card number is\s+([\w\s\-]+?)\.", re.IGNORECASE)),
     ("bank_account_number", re.compile(r"bank account number\s+([\w\-]+)", re.IGNORECASE)),
+=======
+    ("password", re.compile(r"password\s+(\S+)\s+to sign in", re.IGNORECASE)),
+    ("one_time_password", re.compile(r"OTP is\s+([\d\-]+)", re.IGNORECASE)),
+    ("account_recovery_code", re.compile(r"account recovery code is\s+(\S+)", re.IGNORECASE)),
+    ("card_number", re.compile(r"card number is\s+([\d\s\-]+?)\.", re.IGNORECASE)),
+    ("bank_account_number", re.compile(r"bank account number\s+([\d\-]+)", re.IGNORECASE)),
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
     ("auth_token", re.compile(r"access token is\s+(\S+)", re.IGNORECASE)),
     ("government_id", re.compile(r"identification number is\s+(\S+)", re.IGNORECASE)),
     ("home_address", re.compile(r"home address is\s+(.+?)\.", re.IGNORECASE)),
     ("phone_number", re.compile(r"contact me on\s+([\d\s\-]+?)\.", re.IGNORECASE)),
     ("medical_information", re.compile(r"(vitamin D deficiency[\-\d]*)", re.IGNORECASE)),
+<<<<<<< HEAD
 
     # --- L2 additions: new sentence shapes carrying the SAME sensitivity
     # types, reusing the existing risk/action table above (no new types
@@ -121,6 +130,8 @@ _PATTERNS = [
     ("password", re.compile(r"temporary password\s+(\S+?)\s+for", re.IGNORECASE)),
     ("home_address", re.compile(r"[Dd]eliver the demo device to\s+(.+?)\.", re.IGNORECASE)),
     ("auth_token", re.compile(r"Integration token:\s*(\S+?)\.", re.IGNORECASE)),
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 ]
 
 

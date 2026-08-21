@@ -32,10 +32,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 from src.io_utils import Message
 from src.pipeline import process_messages
+<<<<<<< HEAD
 from src.tracking import TrackingEngine
 from src.routing import route_message
 from src.prefixes import strip_known_prefixes
 from src.search import Assistant
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 
 st.set_page_config(page_title="L1 Message Intelligence", layout="wide", page_icon="\U0001F4EC")
 
@@ -74,6 +77,7 @@ def _run(raw_bytes: bytes):
     return result, msg_lookup
 
 
+<<<<<<< HEAD
 st.title("\U0001F4EC Message Intelligence Dashboard (L1 + L2)")
 st.caption(
     "Local, rule-based classification, task/event extraction, sensitive-data "
@@ -85,16 +89,30 @@ st.caption(
 with st.sidebar:
     st.header("1. Load L1 data")
     uploaded = st.file_uploader("Upload messages.csv (L1)", type=["csv"], key="l1_upload")
+=======
+st.title("\U0001F4EC L1 Message Intelligence Dashboard")
+st.caption(
+    "Local, rule-based classification, task/event extraction, and sensitive-data "
+    "detection & masking. No message content is ever sent to an external service."
+)
+
+with st.sidebar:
+    st.header("1. Load data")
+    uploaded = st.file_uploader("Upload messages.csv", type=["csv"])
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
     use_sample = st.checkbox("Use bundled sample data instead", value=uploaded is None)
     st.caption(
         "The real assignment dataset is intentionally **not** included in this "
         "repository. Upload your own copy of messages.csv, or explore the app "
         "with the small invented sample."
     )
+<<<<<<< HEAD
     st.header("2. Load L2 data (optional)")
     l2_uploaded = st.file_uploader("Upload l2_messages.csv", type=["csv"], key="l2_upload")
     demo_uploaded = st.file_uploader("Upload l2_demo_messages.csv (unseen batch)", type=["csv"], key="demo_upload")
     st.caption("Upload L2 to unlock the Priority, Groups, Privacy Routing, and Assistant tabs.")
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 
 raw_bytes = None
 if uploaded is not None and not use_sample:
@@ -120,6 +138,7 @@ df_items = pd.DataFrame(tasks_events)
 df_sens = pd.DataFrame(sensitive_findings)
 
 # --------------------------------------------------------------------------
+<<<<<<< HEAD
 # L2: priority / grouping / routing / assistant (only if L2 data is loaded)
 # --------------------------------------------------------------------------
 @st.cache_data(show_spinner=False)
@@ -161,6 +180,8 @@ if l2_uploaded is not None:
     )
 
 # --------------------------------------------------------------------------
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 # Overview
 # --------------------------------------------------------------------------
 st.subheader("Overview")
@@ -172,11 +193,17 @@ c4.metric("Categories used", len(summary["category_counts"]))
 
 st.bar_chart(pd.Series(summary["category_counts"]).sort_values(ascending=False))
 
+<<<<<<< HEAD
 tab_names = ["\U0001F4C2 Classifications", "\U0001F4CB Tasks & Events", "\U0001F512 Sensitive Findings", "\U0001F3AF Demo lookup"]
 if l2_engine is not None:
     tab_names += ["\u26A1 Priority (L2)", "\U0001F517 Groups (L2)", "\U0001F6E1\uFE0F Privacy Routing (L2)", "\U0001F916 Assistant (L2)"]
 tabs = st.tabs(tab_names)
 tab1, tab2, tab3, tab4 = tabs[:4]
+=======
+tab1, tab2, tab3, tab4 = st.tabs(
+    ["\U0001F4C2 Classifications", "\U0001F4CB Tasks & Events", "\U0001F512 Sensitive Findings", "\U0001F3AF Demo lookup"]
+)
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 
 # --------------------------------------------------------------------------
 # Tab 1: Classifications
@@ -278,6 +305,7 @@ with tab4:
             if sens_row:
                 st.write("**Sensitive finding**")
                 st.json(sens_row)
+<<<<<<< HEAD
 
 # --------------------------------------------------------------------------
 # L2 tabs (only rendered if L2 data was uploaded)
@@ -362,3 +390,5 @@ if l2_engine is not None:
                 st.write(f"**Related groups:** {', '.join(g for g in ans.group_ids if g)}")
             with st.expander("Full answer JSON"):
                 st.json(ans.to_dict())
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa

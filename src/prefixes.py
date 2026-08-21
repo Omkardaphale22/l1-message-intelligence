@@ -23,12 +23,15 @@ KNOWN_PREFIXES = [
     "Quick update: ",
     "Can you help? ",
     "Hi, ",
+<<<<<<< HEAD
     # L2 additions: pure wrapper prefixes seen in the L2/demo datasets.
     # NOTE: "Update: " is intentionally NOT in this list - in L2 it is part
     # of the meaningful "Update: X has been completed successfully." template,
     # not decorative filler, so stripping it would destroy signal.
     "Follow-up: ",
     "Additional update: ",
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 ]
 
 

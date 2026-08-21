@@ -58,6 +58,7 @@ TASK_TITLE_RULES = [
     (re.compile(r"^Please reply to (.+?) by", re.IGNORECASE), "Reply to {0}"),
     (re.compile(r"^Please submit (.+?) by", re.IGNORECASE), "Submit {0}"),
     (re.compile(r"^Please call (\S+) when you are free", re.IGNORECASE), "Call {0}"),
+<<<<<<< HEAD
     # Negative lookahead excludes L2's "Please note that X is due on ..."
     # deadline-conflict template - that message updates an EXISTING item's
     # deadline (handled in src/tracking.py) rather than creating a new one.
@@ -67,6 +68,12 @@ TASK_TITLE_RULES = [
      "Review the file before the meeting"),
     # L2 addition: brand new tasks introduced in the L2/demo batches.
     (re.compile(r"^New task:\s*(.+?)\s+by\s+\d{4}-\d{2}-\d{2}", re.IGNORECASE), "{0}"),
+=======
+    (re.compile(r"^(.+?) is due on", re.IGNORECASE), "{0}"),
+    (re.compile(r"^Could you send it soon\??$", re.IGNORECASE), "Send it"),
+    (re.compile(r"^If possible, review the file before the meeting\.?$", re.IGNORECASE),
+     "Review the file before the meeting"),
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 ]
 
 EVENT_TITLE_RULES = [
@@ -77,8 +84,11 @@ EVENT_TITLE_RULES = [
     (re.compile(r"^Please join (?:the )?(.+?) on", re.IGNORECASE), "{0}"),
     (re.compile(r"^Let us meet sometime next week\.?$", re.IGNORECASE), "Team meeting (unscheduled)"),
     (re.compile(r"^The review could be Friday afternoon\.?$", re.IGNORECASE), "Review (tentative)"),
+<<<<<<< HEAD
     # L2 addition: brand new sessions/meetings introduced in the L2/demo batches.
     (re.compile(r"^A new (.+?) (?:session|meeting) is scheduled for", re.IGNORECASE), "{0}"),
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 ]
 
 

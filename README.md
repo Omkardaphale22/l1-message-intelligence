@@ -19,6 +19,7 @@ sent to an external API, and the supplied dataset is never committed to this rep
 
 ```
 .
+<<<<<<< HEAD
 ├── app.py                  # Streamlit dashboard (L1 + L2 tabs)
 ├── run_pipeline.py         # L1 CLI entry point
 ├── run_l2_pipeline.py      # L2 CLI entry point
@@ -39,6 +40,20 @@ sent to an external API, and the supplied dataset is never committed to this rep
 ├── tests/                  # unit tests for every module (31 total)
 ├── sample_data/            # small invented, non-sensitive CSV for public demo
 ├── data/                   # put the real datasets here (gitignored)
+=======
+├── app.py                  # Streamlit dashboard
+├── run_pipeline.py         # CLI entry point (generates the JSON output files)
+├── src/
+│   ├── prefixes.py         # strips decorative "FYI:", "Important:", etc. prefixes
+│   ├── classifier.py       # Part 1 - category classification
+│   ├── extractor.py        # Part 2 - task/event extraction
+│   ├── sensitive.py        # Part 3 - sensitive info detection + masking
+│   ├── io_utils.py         # CSV loading, chronological sort
+│   └── pipeline.py         # orchestrates all three parts
+├── tests/                  # unit tests for every module
+├── sample_data/            # small invented, non-sensitive CSV for public demo
+├── data/                   # put the real messages.csv here (gitignored)
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 ├── output/                 # generated JSON files land here (gitignored)
 ├── Dockerfile / docker-compose.yml
 └── requirements.txt
@@ -52,6 +67,7 @@ sent to an external API, and the supplied dataset is never committed to this rep
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
+<<<<<<< HEAD
 # put the assignment's datasets in data/ (NOT committed to git):
 #   data/messages.csv, data/l2_messages.csv,
 #   data/l2_demo_messages.csv, data/l2_demo_queries.csv
@@ -64,6 +80,14 @@ streamlit run app.py
 Then, in the app's sidebar, upload `messages.csv` (unlocks the first 4 tabs)
 and optionally `l2_messages.csv` + `l2_demo_messages.csv` (unlocks the 4 L2 tabs).
 
+=======
+# put the assignment's messages.csv at data/messages.csv (NOT committed to git)
+
+python run_pipeline.py --input data/messages.csv --output output/
+streamlit run app.py
+```
+
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 ### Docker
 
 ```bash
@@ -242,6 +266,7 @@ regression test that the raw secret never appears in the exported JSON dict).
 
 ## Deployment notes
 
+<<<<<<< HEAD
 ### Render (Docker web service — what this repo is configured for)
 
 This repo ships a `Dockerfile` (respects Render's `$PORT` env var) and a
@@ -507,6 +532,16 @@ the actual pipeline locally and reading its output files.
 ---
 
 ## Video demonstration checklist (L1)
+=======
+- **Cloud demo:** deploy `app.py` on [Streamlit Community Cloud](https://streamlit.io/cloud)
+  pointing at this repo (the dataset is not in the repo — the reviewer/you upload it at
+  runtime through the sidebar, or use the bundled sample data).
+- **Docker:** `docker compose up --build`, then open `http://localhost:8501`.
+- **Do not** commit `data/messages.csv` or any file containing the real dataset. `.gitignore`
+  and `.dockerignore` are already set up to exclude it.
+
+## Video demonstration checklist
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 
 - [ ] Walk through `src/classifier.py`, `src/extractor.py`, `src/sensitive.py` and explain the rules.
 - [ ] Run `python run_pipeline.py` and show the generated JSON files.
@@ -514,6 +549,7 @@ the actual pipeline locally and reading its output files.
       "Demo lookup" tab.
 - [ ] Explicitly show the Sensitive Findings tab and confirm only masked text is visible
       on screen — **never pause on or zoom into an unmasked sensitive value**.
+<<<<<<< HEAD
 
 ## Video demonstration checklist (L2, 5 min max)
 
@@ -528,3 +564,5 @@ the actual pipeline locally and reading its output files.
       not a bug, and how it could be improved (e.g. weighting confirmed
       reschedules over unconfirmed "may move" statements).
 - [ ] Run all 8 `l2_demo_queries.csv` questions live through the Assistant tab.
+=======
+>>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
