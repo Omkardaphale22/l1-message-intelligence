@@ -38,7 +38,7 @@ from src.routing import route_message
 from src.prefixes import strip_known_prefixes
 from src.search import Assistant
 =======
->>>>>>> 1c4b740e2920f31899e2f3683b50905a62c8a0fa
+ 1c4b740e2920f31899e2f3683b50905a62c8a0fa
 
 st.set_page_config(page_title="L1 Message Intelligence", layout="wide", page_icon="\U0001F4EC")
 
@@ -77,7 +77,7 @@ def _run(raw_bytes: bytes):
     return result, msg_lookup
 
 
-<<<<<<< HEAD
+
 st.title("\U0001F4EC Message Intelligence Dashboard (L1 + L2)")
 st.caption(
     "Local, rule-based classification, task/event extraction, sensitive-data "
