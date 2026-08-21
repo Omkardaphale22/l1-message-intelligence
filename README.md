@@ -52,11 +52,17 @@ sent to an external API, and the supplied dataset is never committed to this rep
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# put the assignment's messages.csv at data/messages.csv (NOT committed to git)
+# put the assignment's datasets in data/ (NOT committed to git):
+#   data/messages.csv, data/l2_messages.csv,
+#   data/l2_demo_messages.csv, data/l2_demo_queries.csv
 
-python run_pipeline.py --input data/messages.csv --output output/
+python run_pipeline.py --input data/messages.csv --output output/     # L1
+python run_l2_pipeline.py                                              # L2 (uses output/ + data/ above)
 streamlit run app.py
 ```
+
+Then, in the app's sidebar, upload `messages.csv` (unlocks the first 4 tabs)
+and optionally `l2_messages.csv` + `l2_demo_messages.csv` (unlocks the 4 L2 tabs).
 
 ### Docker
 
@@ -236,12 +242,48 @@ regression test that the raw secret never appears in the exported JSON dict).
 
 ## Deployment notes
 
-- **Cloud demo:** deploy `app.py` on [Streamlit Community Cloud](https://streamlit.io/cloud)
-  pointing at this repo (the dataset is not in the repo — the reviewer/you upload it at
-  runtime through the sidebar, or use the bundled sample data).
-- **Docker:** `docker compose up --build`, then open `http://localhost:8501`.
-- **Do not** commit `data/messages.csv` or any file containing the real dataset. `.gitignore`
-  and `.dockerignore` are already set up to exclude it.
+### Render (Docker web service — what this repo is configured for)
+
+This repo ships a `Dockerfile` (respects Render's `$PORT` env var) and a
+`render.yaml` for one-click setup:
+
+1. Push this repo to GitHub (without the dataset — see below).
+2. Go to [dashboard.render.com](https://dashboard.render.com) → **New +** → **Web Service**.
+3. Connect your GitHub repo. Render detects `render.yaml` automatically
+   (or manually pick **Runtime: Docker** — it'll use the `Dockerfile` as-is).
+4. Plan: **Free** is enough for this app. Click **Create Web Service**.
+5. First build takes a few minutes (installs `requirements.txt`). Once live,
+   you'll get a `https://<your-service>.onrender.com` URL.
+6. Open it and use the sidebar to upload `messages.csv` (and optionally
+   `l2_messages.csv` / `l2_demo_messages.csv`) — the dataset is never baked
+   into the image or repo, so you upload it at runtime, same as local/Docker use.
+
+**Free-tier note:** Render's free web services spin down after ~15 minutes of
+inactivity and take 30-60s to wake back up on the next request — expect a
+cold-start delay if the demo URL hasn't been hit recently.
+
+### Streamlit Community Cloud (alternative)
+
+Deploy `app.py` on [Streamlit Community Cloud](https://streamlit.io/cloud)
+pointing at this repo (the dataset is not in the repo — the reviewer/you
+upload it at runtime through the sidebar, or use the bundled sample data).
+
+### Docker (local)
+
+```bash
+docker compose up --build
+# http://localhost:8501
+```
+
+Or plain Docker (useful to sanity-check the exact image Render will build):
+```bash
+docker build -t l2-message-intelligence .
+docker run -p 8501:8501 -e PORT=8501 l2-message-intelligence
+# http://localhost:8501
+```
+
+**Do not** commit `data/messages.csv` or any file containing the real dataset. `.gitignore`
+and `.dockerignore` are already set up to exclude it.
 
 ---
 
