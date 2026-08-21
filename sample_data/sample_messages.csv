@@ -1,0 +1,21 @@
+message_id,timestamp,sender,message
+MSG_S001,2026-01-05 08:00:00,Aisha,Calendar update: team stand-up, 2026-01-12 at 09:00, the college auditorium.
+MSG_S002,2026-01-05 08:15:00,Dev,Can you review the privacy checklist before 2026-01-09?
+MSG_S003,2026-01-05 08:30:00,Rhea,Reminder: mentor catch-up happens on 2026-01-15 at 11:00 in the city clinic.
+MSG_S004,2026-01-05 08:45:00,Sam,One more thing: The training material is on the portal.
+MSG_S005,2026-01-05 09:00:00,Aisha,For my profile, my favourite language is Python.
+MSG_S006,2026-01-05 09:15:00,Sam,Important: The laptop battery is fully charged.
+MSG_S007,2026-01-05 09:30:00,Rhea,For today: Please reply to the client email by 2026-01-08.
+MSG_S008,2026-01-05 09:45:00,Dev,Can you help? The building entrance has moved temporarily.
+MSG_S009,2026-01-05 10:00:00,Aisha,For my profile, my emergency contact is my brother.
+MSG_S010,2026-01-05 10:15:00,Sam,Don't forget to pay the electricity bill; deadline is 2026-01-09.
+MSG_S011,2026-01-05 10:30:00,Dev,Just checking-Please join the internship orientation on 2026-01-18, 13:00 at Conference Room 2.
+MSG_S012,2026-01-05 10:45:00,Rhea,FYI: I will send the login details separately.
+MSG_S013,2026-01-05 11:00:00,Sam,One more thing: Use password SamplePass#01 to sign in to the test account.
+MSG_S014,2026-01-05 11:15:00,Promotions,Can you help? Special festival discount on clothing. Use code SAVE17.
+MSG_S015,2026-01-05 11:30:00,Promotions,Please note: Flash sale on laptops starts at 6 PM. Use code SAVE23.
+MSG_S016,2026-01-05 11:45:00,Rhea,Just checking-Remember that i drink coffee without sugar.
+MSG_S017,2026-01-05 12:00:00,Dev,Can you help? I need you to renew the library book by 2026-01-08.
+MSG_S018,2026-01-05 12:15:00,Sam,Your OTP is 000000. It expires in 10 minutes.
+MSG_S019,2026-01-05 12:30:00,Rhea,Can you help? I need you to review the model results by 2026-01-07.
+MSG_S020,2026-01-05 12:45:00,Aisha,My home address is 1 Sample Street, Sampletown-00.
